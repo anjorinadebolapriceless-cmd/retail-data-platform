@@ -85,6 +85,10 @@ ORDER BY table_name;
 
 SELECT
     table_name,
-    last_successful_load
+    last_successful_updated_at,
+    last_successful_run_at,
+    rows_read,
+    rows_loaded,
+    updated_at
 FROM staging.etl_watermarks
 ORDER BY table_name;

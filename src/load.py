@@ -54,7 +54,11 @@ def load_dataframe(warehouse_engine, table_name, dataframe):
         DO UPDATE SET {update_sql}
     """
 
-    records = dataframe.to_dict(orient="records")
+    records = (
+    dataframe.astype(object)
+    .where(dataframe.notna(), None)
+    .to_dict(orient="records")
+)
 
     try:
         with warehouse_engine.begin() as connection:
